@@ -42,6 +42,7 @@ ZCL_VERSION_FILE := $(shell git log -1 --format=%cd --date=format:%Y%m%d -- src 
 TL_CHECK = $(TOOLS_PATH)/tl_check_fw.py
 MAKE_OTA = $(TOOLS_PATH)/zigbee_ota.py
 #MAKE_OTA = $(TOOLS_PATH)/make_ota.py
+MAKE_BRIDGE = $(TOOLS_PATH)/build_bridge.py
 
 INCLUDE_PATHS := \
 -I$(SDK_PATH)/platform \
@@ -159,7 +160,7 @@ erase-bootloader:
 	@python3 $(TOOLS_PATH)/TlsrPgm.py -p$(DOWNLOAD_PORT) -z11 -a 100 -s es 0 0x10000
 
 erase-OTA:
-	@python3 $(TOOLS_PATH)/TlsrPgm.py -p$(DOWNLOAD_PORT) -z11 -a 100 -s es 0x4d000 0x27000
+	@python3 $(TOOLS_PATH)/TlsrPgm.py -p$(DOWNLOAD_PORT) -z11 -a 100 -s es 0x4d000 0x19000
 
 #flash-bootloader:
 #	@python3 $(TOOLS_PATH)/TlsrPgm.py -p$(DOWNLOAD_PORT) -z11 -a 100 -s -m we 0 $(BOOTLOADER)
@@ -215,8 +216,8 @@ $(BIN_FILE): $(ELF_FILE)
 	@cp $(BIN_FILE) $(BIN_PATH)/$(PROJECT_NAME)_last_version.bin
 	@echo 'Create zigbee OTA file'
 	@python3 $(MAKE_OTA) -t $(PROJECT_NAME) -s "Slacky-DIY OTA" $(BIN_PATH)/$(PROJECT_NAME)_$(VERSION_RELEASE).$(VERSION_BUILD).bin 
-	@echo 'Create zigbee Tuya OTA file'
-	@python3 $(MAKE_OTA) -t $(PROJECT_NAME) -m 4417 -i 54179 -v0x1111114b -s "Slacky-DIY OTA" $(BIN_PATH)/$(PROJECT_NAME)_$(VERSION_RELEASE).$(VERSION_BUILD).bin
+	@echo 'Create zigbee Tuya OTA bridge file'
+	@python3 $(MAKE_BRIDGE) -t $(PROJECT_NAME) -v 0x1111114b -s "Slacky-DIY OTA" $(BIN_PATH)/$(PROJECT_NAME)_$(VERSION_RELEASE).$(VERSION_BUILD).bin
 	@echo ' '
 	@echo 'Finished building: $@'
 	@echo ' '

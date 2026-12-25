@@ -75,7 +75,7 @@
 #define DEBUG_APP_TIMER_EN              OFF
 #define DEBUG_OTA                       OFF
 #define DEBUG_SENSOR_EN                 OFF
-#define DEBUG_TEST_TEMP_EN              ON
+#define DEBUG_TEST_TEMP_EN              OFF
 #define DEBUG_LCD_EN                    OFF
 #define DEBUG_STA_STATUS                OFF
 #define DEBUG_SAVE_EN                   ON
